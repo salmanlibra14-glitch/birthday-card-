@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Huriya's Celebration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@700&family=Pacifico&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffd700; --rose: #ff2d75; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; font-family: 'Montserrat', sans-serif; }
+        .bg-layer { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; overflow: hidden; background: radial-gradient(circle, #1a0012, #000); }
+        .page { display: none; height: 100vh; width: 100%; position: relative; z-index: 10; overflow: hidden; padding: 20px; }
+        .active { display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
+        .fly { position: absolute; bottom: -150px; animation: flyFast var(--t) linear infinite; font-weight: bold; white-space: nowrap; text-shadow: 0 0 15px currentColor; z-index: 2; }
+        @keyframes flyFast { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 10% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; } }
+        .glass-box { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 30px; padding: 25px 15px; text-align: center; width: 100%; max-width: 380px; box-shadow: 0 0 40px rgba(255, 45, 117, 0.4); z-index: 5; }
+        .btn-premium { background: linear-gradient(45deg, #ff0055, #ffd700); color: #000; padding: 12px 30px; border-radius: 50px; border: none; font-weight: 900; text-transform: uppercase; cursor: pointer; margin-top: 15px; display: inline-block; }
+        .cake { position: relative; width: 150px; height: 140px; margin: 20px auto; cursor: pointer; }
+        .tier { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 12px; border: 2.5px solid gold; background: linear-gradient(to right, #ff2d75, #ff8c00); }
+        .base { width: 150px; height: 50px; bottom: 0; }
+        .mid { width: 110px; height: 45px; bottom: 50px; color: white; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+        .top { width: 70px; height: 35px; bottom: 95px; }
+        .flame { width: 12px; height: 20px; background: orange; border-radius: 50% 50% 20% 20%; position: absolute; top: -45px; left: 50%; transform: translateX(-50%); animation: flicker 0.1s infinite alternate; box-shadow: 0 0 20px orange; }
+        @keyframes flicker { to { transform: translateX(-50%) scale(1.5); } }
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; margin-top: 20px; }
+        .card { aspect-ratio: 3/4; cursor: pointer; perspective: 1000px; }
+        .card-inner { width: 100%; height: 100%; transition: transform 0.5s; transform-style: preserve-3d; }
+        .flipped .card-inner { transform: rotateY(180deg); }
+        .card-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 10px; border: 2px solid gold; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+        .card-front { background: #2c001e; color: gold; }
+        .card-back { background: #fff; transform: rotateY(180deg); }
+        .photo-box { position: absolute; width: 105px; height: 135px; border: 3px solid #ff2d75; border-radius: 15px; overflow: hidden; z-index: 50; transition: 1.5s ease-in-out; box-shadow: 0 10px 30px rgba(0,0,0,0.8); }
+        .photo-box img { width: 100%; height: 100%; object-fit: cover; }
+        #curtain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 100; display: flex; align-items: center; justify-content: center; font-size: 5rem; cursor: pointer; color: var(--rose); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="bg-layer" id="global-decor"></div>
+
+    <section id="page1" class="page active">
+        <div class="glass-box">
+            <h1 style="font-family: 'Great Vibes'; font-size: 3.2rem; color: var(--gold); margin: 0;">Huriya Jaan ❤️</h1>
+            <div class="cake" onclick="startBlow()">
+                <div class="tier base"></div>
+                <div class="tier mid">HURIYA</div>
+                <div class="tier top"><div id="f1" class="flame"></div></div>
+            </div>
+            <p id="t1-hint" style="color: #aaa; font-size: 0.8rem;">Touch the cake to start...</p>
+            <button id="n1" class="btn-premium hidden" onclick="go(2)">Mera Surprise ➔</button>
+        </div>
+    </section>
+
+    <section id="page2" class="page">
+        <div class="glass-box">
+            <h2 style="font-family: 'Pacifico'; color: var(--gold); margin: 0;">Match the Hearts</h2>
+            <div class="grid" id="grid"></div>
+            <button id="n2" class="btn-premium hidden" onclick="go(3)">Final Gift ➔</button>
+        </div>
+    </section>
+
+    <section id="page3" class="page">
+        <div id="curtain" onclick="reveal()">❤️</div>
+        <div class="glass-box" style="max-width: 95%;">
+            <h1 style="font-family: 'Dancing Script'; font-size: 1.6rem; color: var(--gold); margin-bottom: 10px;">HAPPY BIRTHDAY MY GIRL 🎉🎂</h1>
+            <p style="line-height: 1.4; font-size: 0.8rem; margin: 0; color: #fff;">
+                Meri jaanu, aapko dil se Happy Birthday 🎉🎂💖<br>
+                Aap meri zindagi ki sab se khoobsurat wajah ho 🌸✨.<br>
+                Aapki muskaan mere har gham ko khatam kar deti hai 😊💫.<br>
+                Allah kare aapki zindagi hamesha khushiyon se bhari rahe 🤲🌈.<br>
+                Love you endlessly 💞💍
+            </p>
+        </div>
+        <div id="p1" class="photo-box"><img src="https://i.ibb.co/fzJgCsdg/Whats-App-Image-2026-01-14-at-10-37-00-PM.jpg"></div>
+        <div id="p2" class="photo-box"><img src="https://i.ibb.co/KcDsSg5H/Whats-App-Image-2026-01-14-at-10-37-00-PM-1.jpg"></div>
+        <div id="p3" class="photo-box"><img src="https://i.ibb.co/93h1Lp6x/Whats-App-Image-2026-01-14-at-10-37-01-PM.jpg"></div>
+        <div id="p4" class="photo-box"><img src="https://i.ibb.co/s9C55XQV/Whats-App-Image-2026-01-14-at-10-37-01-PM-1.jpg"></div>
+    </section>
+
+    <script>
+        const bgLayer = document.getElementById('global-decor');
+        function startGlobalDecor() {
+            const items = ['🎈', '❤️', '✨', 'HURIYA', 'JAANU', '🌸', '🎁'];
+            const colors = ['#ff0055', '#ffd700', '#00ffcc', '#ff00ff', '#ffffff'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.className = 'fly';
+                el.innerHTML = items[Math.floor(Math.random() * items.length)];
+                el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                el.style.left = Math.random() * 92 + 'vw';
+                const duration = Math.random() * 1.5 + 2.5;
+                el.style.setProperty('--t', duration + 's');
+                bgLayer.appendChild(el);
+                setTimeout(() => el.remove(), duration * 1000);
+            }, 200);
+        }
+
+        function startBlow() {
+            document.getElementById('f1').classList.add('hidden');
+            document.getElementById('n1').classList.remove('hidden');
+            document.getElementById('t1-hint').innerText = "Make a wish! ✨";
+        }
+
+        function go(n) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + n).classList.add('active');
+            if(n === 2) initGame();
+        }
+
+        function initGame() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+            const symbols = ['🌹', '💖', '💍', '💎'];
+            let cards = [...symbols, ...symbols].sort(() => Math.random() - 0.5);
+            let flipped = [], matched = 0;
+            cards.forEach(val => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<div class="card-inner"><div class="card-face card-front">❤️</div><div class="card-face card-back">${val}</div></div>`;
+                card.onclick = () => {
+                    if(flipped.length < 2 && !card.classList.contains('flipped')) {
+                        card.classList.add('flipped');
+                        flipped.push(card);
+                        if(flipped.length === 2) {
+                            setTimeout(() => {
+                                if(flipped[0].innerText === flipped[1].innerText) {
+                                    matched++;
+                                    if(matched === 4) document.getElementById('n2').classList.remove('hidden');
+                                } else {
+                                    flipped.forEach(c => c.classList.remove('flipped'));
+                                }
+                                flipped = [];
+                            }, 500);
+                        }
+                    }
+                };
+                grid.appendChild(card);
+            });
+        }
+
+        function reveal() {
+            document.getElementById('curtain').classList.add('hidden');
+            setInterval(movePhotos, 2500);
+            movePhotos();
+        }
+
+        function movePhotos() {
+            const pos = [{l:'5%',t:'8%'}, {l:'68%',t:'12%'}, {l:'6%',t:'75%'}, {l:'65%',t:'72%'}];
+            pos.sort(() => Math.random() - 0.5);
+            for(let i=1; i<=4; i++) {
+                let p = document.getElementById('p' + i);
+                if(p) {
+                    p.style.left = pos[i-1].l;
+                    p.style.top = pos[i-1].t;
+                    p.style.transform = `rotate(${Math.random() * 40 - 20}deg) scale(1.2)`;
+                }
+            }
+        }
+        startGlobalDecor();
+    </script>
+</body>
+</html>
